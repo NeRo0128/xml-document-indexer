@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="DOC-ROB-010" version="1.5">
+  <titulo>Robótica Avanzada y Automatización Industrial: La Cuarta Revolución Industrial</titulo>
+  <autor>Ing. Diego Armando Salazar Vázquez</autor>
+  <fecha>2024-10-03</fecha>
+  <resumen>La robótica avanzada está impulsando la Industria 4.0, transformando la manufactura, logística y servicios. Este artículo analiza los robots colaborativos (cobots), sistemas autónomos móviles, robots humanoides y la integración de inteligencia artificial en sistemas robóticos. Se evalúan los impactos económicos, sociales y laborales de la automatización acelerada.</resumen>
+  <cuerpo>La Cuarta Revolución Industrial, o Industria 4.0, se caracteriza por la fusión de tecnologías digitales, físicas y biológicas que difuminan las fronteras entre los mundos físico, digital y biológico. Los robots industriales tradicionales, confinados en jaulas de seguridad realizando tareas repetitivas, están siendo complementados y reemplazados por sistemas más flexibles, inteligentes y colaborativos.
+
+Los robots colaborativos (cobots) están diseñados para trabajar junto a humanos sin barreras de seguridad, equipados con sensores que detectan contacto y limitan la fuerza aplicada. Universal Robots, Fanuc y ABB lideran este mercado en rápida expansión. Los cobots democratizan la automatización al ser más económicos, fáciles de programar y adaptables que los robots industriales tradicionales.
+
+Los robots móviles autónomos (AMRs) navegan de forma independiente en almacenes y fábricas utilizando LIDAR, cámaras y algoritmos de mapeo y localización simultánea (SLAM). Amazon emplea más de 750,000 robots en sus centros de distribución, mientras que empresas como Locus Robotics y 6 River Systems ofrecen soluciones para operadores logísticos de todos los tamaños.
+
+Los robots humanoides como Atlas de Boston Dynamics, Optimus de Tesla y Figure 01 de Figure AI buscan operar en entornos diseñados para humanos sin modificaciones. Aunque todavía experimentales, estos robots podrían eventualmente realizar tareas domésticas, asistencia a personas mayores y trabajos en entornos peligrosos.
+
+La integración de inteligencia artificial permite a los robots aprender de la experiencia mediante aprendizaje por refuerzo, adaptarse a variaciones en su entorno y colaborar efectivamente con humanos. Los modelos de foundation para robótica, entrenados en grandes datasets de demostración, prometen acelerar el desarrollo de capacidades de manipulación general.
+
+El impacto laboral de la automatización es un tema de intenso debate. Mientras algunos estudios predicen la eliminación de millones de empleos, otros argumentan que la tecnología creará nuevas categorías de trabajo y aumentará la productividad general. La transición requerirá programas masivos de reentrenamiento y políticas de protección social adaptadas a la nueva realidad económica.</cuerpo>
+  <conclusiones>La robótica avanzada continuará transformando la economía global, aumentando la productividad y liberando a los humanos de tareas peligrosas, repetitivas y físicamente demandantes. Sin embargo, la gestión de la transición laboral, la distribución equitativa de los beneficios de la automatización y la seguridad de los sistemas autónomos son desafíos críticos que requieren atención urgente de gobiernos, empresas y la sociedad civil.</conclusiones>
+  <referencias>Schwab, K. (2016). The Fourth Industrial Revolution. World Economic Forum. | IFR (2023). World Robotics Report 2023. | Autor, D. (2015). Why Are There Still So Many Jobs?. Journal of Economic Perspectives. | Boston Dynamics (2023). Atlas Technical Specifications.</referencias>
+  <palabras_clave>robótica, automatización, industria 4.0, cobots, inteligencia artificial, manufactura, robots, tecnología</palabras_clave>
+</documento>

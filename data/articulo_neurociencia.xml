@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="DOC-NEURO-007" version="1.3">
+  <titulo>Neurociencia y Interfaces Cerebro-Computadora: El Futuro de la Cognición Aumentada</titulo>
+  <autor>Dr. Luis Antonio Fernández Castillo</autor>
+  <fecha>2024-07-18</fecha>
+  <resumen>Las interfaces cerebro-computadora (BCIs) representan una convergencia revolucionaria entre neurociencia e ingeniería. Este estudio examina los avances en implantes neuronales, electroencefalografía de alta densidad y algoritmos de decodificación neural que permiten controlar dispositivos externos mediante el pensamiento, restaurar capacidades sensoriales perdidas y potencialmente expandir las capacidades cognitivas humanas.</resumen>
+  <cuerpo>El cerebro humano, con sus aproximadamente 86 mil millones de neuronas y cuatrillones de conexiones sinápticas, es el sistema de procesamiento de información más complejo conocido. La neurociencia moderna utiliza técnicas de imagen como fMRI, PET y MEG para mapear la actividad cerebral con resolución espacial y temporal sin precedentes, revelando los correlatos neurales de la cognición, emoción y comportamiento.
+
+Las interfaces cerebro-computadora traducen señales neurales en comandos que controlan dispositivos externos como prótesis robóticas, cursores de computadora y sistemas de comunicación. Neuralink, la empresa de Elon Musk, ha desarrollado implantes con miles de electrodos de grosor inferior a un cabello humano que pueden registrar y estimular neuronas individuales con precisión sin precedentes.
+
+Los pacientes con parálisis severa han logrado controlar brazos robóticos para alimentarse y beber de forma independiente utilizando señales capturadas por microelectrodos implantados en la corteza motora. El proyecto BrainGate ha demostrado que personas con tetraplejia pueden escribir texto a velocidades comparables a las de personas sin discapacidad utilizando BCIs de alta velocidad.
+
+Los implantes cocleares representan el BCI más exitoso comercialmente, restaurando la audición a cientos de miles de personas con sordera profunda. Los implantes retinales como Argus II ofrecen visión parcial a personas con degeneración retiniana, aunque con resolución limitada. La investigación en optogenética promete interfaces más precisas mediante el control de neuronas genéticamente modificadas con luz.
+
+La estimulación cerebral profunda (DBS) se utiliza clínicamente para tratar la enfermedad de Parkinson, temblor esencial, distonía y trastorno obsesivo-compulsivo refractario. Los sistemas de bucle cerrado que ajustan automáticamente la estimulación basándose en biomarcadores neurales representan la próxima frontera en esta tecnología.
+
+Las implicaciones éticas de los BCIs son profundas: privacidad mental, autonomía cognitiva, equidad en el acceso a tecnologías de mejora y definición de la identidad personal cuando la mente se fusiona con sistemas artificiales. Los marcos regulatorios actuales son inadecuados para abordar estas cuestiones emergentes.</cuerpo>
+  <conclusiones>Las interfaces cerebro-computadora están evolucionando de herramientas terapéuticas experimentales a tecnologías que podrían redefinir la condición humana. La integración de inteligencia artificial con sistemas neurales promete capacidades cognitivas expandidas, pero también plantea riesgos existenciales que la sociedad debe abordar proactivamente. La neurotecnología del siglo XXI podría ser tan transformadora como la tecnología de la información lo fue en el siglo XX.</conclusiones>
+  <referencias>Nicolelis, M. (2011). Beyond Boundaries: The New Neuroscience of Connecting Brains. Times Books. | Hochberg, L. et al. (2012). Reach and grasp by people with tetraplegia using a neurally controlled robotic arm. Nature. | Yuste, R. (2017). The NeuroRights Foundation. | Neuralink (2023). Neuralink Progress Update.</referencias>
+  <palabras_clave>neurociencia, interfaz cerebro-computadora, BCI, neuralink, cognición, prótesis neural, cerebro, neurotecnología</palabras_clave>
+</documento>

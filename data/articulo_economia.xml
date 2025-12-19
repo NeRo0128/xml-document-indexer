@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="DOC-ECON-004" version="1.2">
+  <titulo>Economía Digital y Criptomonedas: Transformación del Sistema Financiero Global</titulo>
+  <autor>Lic. Roberto Carlos Martínez Luna</autor>
+  <fecha>2024-02-28</fecha>
+  <resumen>La economía digital está transformando fundamentalmente los sistemas financieros tradicionales. Este análisis examina el impacto de las criptomonedas, la tecnología blockchain, las finanzas descentralizadas (DeFi) y las monedas digitales de bancos centrales (CBDCs). Se evalúan los riesgos regulatorios, la volatilidad del mercado y las implicaciones para la política monetaria y la estabilidad financiera.</resumen>
+  <cuerpo>La revolución digital ha dado origen a nuevas formas de dinero y sistemas de intercambio de valor que desafían los paradigmas financieros establecidos. Bitcoin, creado en 2009 por Satoshi Nakamoto, introdujo el concepto de dinero digital descentralizado basado en criptografía y un registro distribuido (blockchain) que elimina la necesidad de intermediarios de confianza.
+
+Ethereum expandió las posibilidades de blockchain mediante los contratos inteligentes (smart contracts), programas autoejecutables que permiten automatizar transacciones complejas sin intervención humana. Esta plataforma ha dado origen a un ecosistema vibrante de aplicaciones descentralizadas (dApps), tokens no fungibles (NFTs) y protocolos de finanzas descentralizadas.
+
+Las finanzas descentralizadas (DeFi) replican servicios financieros tradicionales como préstamos, intercambios y seguros utilizando contratos inteligentes en blockchains públicas. Protocolos como Uniswap, Aave y Compound han procesado miles de millones de dólares en transacciones, ofreciendo rendimientos superiores a los productos bancarios tradicionales, aunque con riesgos significativamente mayores.
+
+Los bancos centrales de todo el mundo están explorando la emisión de monedas digitales (CBDCs) como respuesta al declive del efectivo físico y la competencia de las criptomonedas privadas. China lidera con el yuan digital (e-CNY), mientras que el Banco Central Europeo y la Reserva Federal de Estados Unidos desarrollan sus propios proyectos piloto.
+
+La volatilidad extrema de las criptomonedas, ejemplificada por las fluctuaciones de precio de Bitcoin que han superado el 80% en un solo año, plantea serios cuestionamientos sobre su viabilidad como medio de intercambio y reserva de valor. Los colapsos de proyectos como Terra-Luna y el exchange FTX han expuesto vulnerabilidades sistémicas en el ecosistema cripto.
+
+Los reguladores enfrentan el desafío de equilibrar la innovación financiera con la protección del consumidor, la prevención del lavado de dinero y la estabilidad financiera. Marcos regulatorios como MiCA en la Unión Europea establecen precedentes importantes para la gobernanza de los criptoactivos a nivel global.</cuerpo>
+  <conclusiones>La economía digital continuará evolucionando y desafiando las estructuras financieras tradicionales. Las criptomonedas y blockchain representan innovaciones genuinas con potencial transformador, pero también riesgos significativos que requieren supervisión regulatoria adecuada. La coexistencia de sistemas financieros tradicionales y descentralizados definirá el futuro del dinero y las transacciones económicas globales.</conclusiones>
+  <referencias>Nakamoto, S. (2008). Bitcoin: A Peer-to-Peer Electronic Cash System. | Buterin, V. (2014). Ethereum White Paper. | BIS (2023). Annual Economic Report: CBDCs and the Future of Money. | Auer, R. et al. (2022). The technology of decentralized finance (DeFi). BIS Working Papers.</referencias>
+  <palabras_clave>criptomonedas, blockchain, bitcoin, ethereum, DeFi, finanzas, economía digital, CBDC, fintech</palabras_clave>
+</documento>

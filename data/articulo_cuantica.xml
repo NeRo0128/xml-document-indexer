@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="DOC-QUANT-008" version="2.0">
+  <titulo>Computación Cuántica: Revolucionando el Procesamiento de Información</titulo>
+  <autor>Dra. Ana Sofía Delgado Ramírez</autor>
+  <fecha>2024-08-25</fecha>
+  <resumen>La computación cuántica promete resolver problemas intratables para las computadoras clásicas aprovechando fenómenos de la mecánica cuántica como superposición y entrelazamiento. Este artículo analiza el estado actual de la tecnología, comparando las arquitecturas de qubits superconductores, iones atrapados y qubits topológicos desarrolladas por IBM, Google, IonQ y Microsoft.</resumen>
+  <cuerpo>La computación cuántica representa un paradigma fundamentalmente diferente del procesamiento de información clásico. Mientras las computadoras tradicionales utilizan bits que pueden ser 0 o 1, los qubits cuánticos existen en superposición de ambos estados simultáneamente, permitiendo procesar exponencialmente más información en paralelo.
+
+El entrelazamiento cuántico, descrito por Einstein como "acción fantasmal a distancia", permite que qubits correlacionados compartan información instantáneamente independientemente de la distancia física. Este fenómeno es fundamental para muchos algoritmos cuánticos y protocolos de comunicación cuántica seguros.
+
+Google proclamó "supremacía cuántica" en 2019 cuando su procesador Sycamore de 53 qubits realizó en 200 segundos un cálculo que supuestamente tomaría 10,000 años a la supercomputadora más potente. IBM disputó esta afirmación, pero el hito demostró el potencial de la tecnología.
+
+Los qubits superconductores, utilizados por IBM y Google, operan a temperaturas cercanas al cero absoluto (-273°C) en diluyentes de refrigeración sofisticados. Son relativamente fáciles de fabricar y controlar, pero sufren de tiempos de coherencia limitados y tasas de error significativas.
+
+Los qubits de iones atrapados, desarrollados por IonQ y Honeywell (ahora Quantinuum), utilizan átomos cargados suspendidos en campos electromagnéticos y manipulados con láseres de precisión. Ofrecen tiempos de coherencia superiores y conectividad total entre qubits, pero son más difíciles de escalar.
+
+Microsoft apuesta por qubits topológicos que teóricamente serían más resistentes a errores ambientales, aunque aún no han demostrado un qubit funcional. Los qubits fotónicos, desarrollados por Xanadu y PsiQuantum, utilizan partículas de luz y podrían operar a temperatura ambiente.
+
+Las aplicaciones prometedoras incluyen simulación de moléculas para diseño de fármacos y materiales, optimización de cadenas de suministro y logística, aprendizaje automático cuántico y criptografía cuántica. Sin embargo, los computadores cuánticos actuales son ruidosos (NISQ - Noisy Intermediate-Scale Quantum) y requieren corrección de errores cuánticos masiva para aplicaciones prácticas.</cuerpo>
+  <conclusiones>La computación cuántica está transitando de experimentos de laboratorio a plataformas comerciales accesibles via cloud computing. Aunque las computadoras cuánticas fault-tolerant capaces de ejecutar algoritmos como Shor para factorizar números grandes están todavía a una década o más de distancia, las aplicaciones NISQ en química, optimización y machine learning podrían generar valor antes. La carrera cuántica global tiene implicaciones geopolíticas significativas.</conclusiones>
+  <referencias>Nielsen, M., Chuang, I. (2010). Quantum Computation and Quantum Information. Cambridge University Press. | Arute, F. et al. (2019). Quantum supremacy using a programmable superconducting processor. Nature. | Preskill, J. (2018). Quantum Computing in the NISQ era and beyond. Quantum. | IBM (2023). Quantum Roadmap.</referencias>
+  <palabras_clave>computación cuántica, qubits, superposición, entrelazamiento, IBM, Google, algoritmos cuánticos, criptografía</palabras_clave>
+</documento>
