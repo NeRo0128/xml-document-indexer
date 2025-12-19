@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML Document Indexer | Sistema de Recuperación de Información</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #60a5fa;
+            --secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #f1f5f9;
+            --light: #1e293b;
+            --border: #334155;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #293548;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.15);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .stat-item .number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-item .label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(30, 41, 59, 0.95);
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 120px;
+            z-index: 90;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-secondary);
+            color: var(--primary-light);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .nav-tab i {
+            font-size: 1.1rem;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .card-header i {
+            color: var(--primary-light);
+            font-size: 1.25rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-select option {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-60-40 {
+            grid-template-columns: 60% 40%;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-60-40 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Related Words Panel */
+        .related-words-panel {
+            height: 100%;
+        }
+
+        .related-words-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .related-word-tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .related-word-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .related-words-empty {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .related-words-empty i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        /* Search Metrics Charts */
+        .metrics-panel {
+            margin-top: 1.5rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-container {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .chart-container h4 {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-container h4 i {
+            color: var(--primary-light);
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 200px;
+        }
+
+        .metrics-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .metrics-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .metric-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .metric-card .metric-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .metric-card .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .metric-card.success .metric-value { color: var(--success); }
+        .metric-card.warning .metric-value { color: var(--warning); }
+        .metric-card.danger .metric-value { color: var(--danger); }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Results Table */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table th {
+            background: var(--bg-primary);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .results-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+            color: var(--text-primary);
+        }
+
+        .results-table tr:hover td {
+            background: var(--bg-primary);
+        }
+
+        .results-table tr {
+            cursor: pointer;
+        }
+
+        /* Score Badge */
+        .score-badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* File List */
+        .file-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem;
+            background: var(--bg-primary);
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: background 0.2s ease;
+            color: var(--text-primary);
+        }
+
+        .file-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .file-item i {
+            color: var(--primary-light);
+        }
+
+        /* Document Detail */
+        .document-detail {
+            background: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            width: 180px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--success) 100%);
+            transition: width 0.5s ease;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Indexing Log */
+        .indexing-log {
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .log-entry {
+            padding: 0.375rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .log-entry.success {
+            color: #4ade80;
+        }
+
+        .log-entry.error {
+            color: #f87171;
+        }
+
+        .log-entry.info {
+            color: #60a5fa;
+        }
+
+        /* Suggestions Dropdown */
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .suggestion-item {
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .suggestion-item:hover, .suggestion-item.selected {
+            background: var(--bg-primary);
+        }
+
+        .suggestion-item i {
+            color: var(--primary-light);
+            font-size: 0.85rem;
+        }
+
+        .suggestion-highlight {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* XSD Structure Styles */
+        .xsd-tree {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .xsd-element {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .xsd-element-name {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .xsd-element-type {
+            color: var(--success);
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+
+        .xsd-element-meta {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .xsd-complex {
+            border-left-color: var(--warning);
+        }
+
+        .xsd-simple {
+            border-left-color: var(--success);
+        }
+
+        .auto-detect-info {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+
+        .detected-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .detected-element {
+            background: var(--bg-primary);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detected-element-name {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .detected-element-count {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+
+        /* Load Mode Selector */
+        .load-mode-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .load-mode-option {
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .load-mode-option:hover {
+            border-color: var(--primary-light);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .load-mode-option.active {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .load-mode-option i {
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .load-mode-option .mode-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .load-mode-option .mode-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .load-mode-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .load-mode-content.active {
+            display: block;
+        }
+
+        /* File Upload Zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-sm);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .upload-zone i {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .upload-zone input[type="file"] {
+            display: none;
+        }
+
+        /* URL Input */
+        .url-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .url-input-group .form-input {
+            flex: 1;
+        }
+
+        /* Files Preview */
+        .files-preview {
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .file-preview-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-preview-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .file-preview-item .file-info i {
+            color: var(--primary-light);
+        }
+
+        .file-preview-item .file-size {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .file-preview-item .remove-file {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-file-code"></i>
+                <div class="logo-text">
+                    <h1>XML Document Indexer</h1>
+                    <span>Sistema de Recuperación de Información</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="number" id="stat-docs">0</div>
+                    <div class="label">Documentos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number" id="stat-fields">0</div>
+                    <div class="label">Campos UE</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="config">
+                <i class="fas fa-cog"></i> Configuración
+            </button>
+            <button class="nav-tab" data-tab="search">
+                <i class="fas fa-search"></i> Búsqueda
+            </button>
+            <button class="nav-tab" data-tab="help">
+                <i class="fas fa-question-circle"></i> Ayuda
+            </button>
+        </nav>
+
+        <!-- Tab: Configuration -->
+        <div class="tab-content active" id="tab-config">
+            <!-- Unified Load Widget -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-import"></i>
+                    <h3>Cargar Documentos XML</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Load Mode Selector -->
+                    <div class="load-mode-selector">
+                        <div class="load-mode-option active" data-mode="xsd-folder" onclick="selectLoadMode('xsd-folder')">
+                            <i class="fas fa-file-code"></i>
+                            <div class="mode-title">XSD + Carpeta</div>
+                            <div class="mode-desc">Usar esquema XSD y carpeta data/</div>
+                        </div>
+                        <div class="load-mode-option" data-mode="auto-detect" onclick="selectLoadMode('auto-detect')">
+                            <i class="fas fa-magic"></i>
+                            <div class="mode-title">Detección Automática</div>
+                            <div class="mode-desc">Detectar estructura de XMLs en data/</div>
+                        </div>
+                        <div class="load-mode-option" data-mode="upload" onclick="selectLoadMode('upload')">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div class="mode-title">Subir Archivos</div>
+                            <div class="mode-desc">Cargar archivos XML directamente</div>
+                        </div>
+                        <div class="load-mode-option" data-mode="url" onclick="selectLoadMode('url')">
+                            <i class="fas fa-link"></i>
+                            <div class="mode-title">Desde URL</div>
+                            <div class="mode-desc">Descargar XML desde la web</div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 1: XSD + Folder -->
+                    <div class="load-mode-content active" id="mode-xsd-folder">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-file-alt" style="color: var(--primary-light);"></i> Archivo XSD</label>
+                                <select class="form-select" id="xsd-select">
+                                    <option value="">-- Seleccionar esquema --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-folder" style="color: var(--warning);"></i> Directorio</label>
+                                <div class="form-input" style="background: var(--bg-primary); color: var(--text-secondary);">
+                                    <i class="fas fa-folder-open" style="margin-right: 0.5rem;"></i> data/ (automático)
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                            <button class="btn btn-primary" onclick="loadWithXSD()" style="flex: 1;">
+                                <i class="fas fa-check"></i> Cargar con XSD
+                            </button>
+                            <button class="btn btn-secondary" onclick="showXSDStructure()" id="btn-view-xsd" style="display: none;">
+                                <i class="fas fa-sitemap"></i> Ver Estructura
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2: Auto Detect -->
+                    <div class="load-mode-content" id="mode-auto-detect">
+                        <div class="alert alert-info" style="margin-bottom: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Se analizarán los archivos XML en <strong>data/</strong> para detectar automáticamente su estructura sin necesidad de un esquema XSD.</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="loadAutoDetect()">
+                            <i class="fas fa-magic"></i> Detectar Estructura Automáticamente
+                        </button>
+                    </div>
+
+                    <!-- Mode 3: Upload Files -->
+                    <div class="load-mode-content" id="mode-upload">
+                        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>Arrastra archivos XML aquí</h4>
+                            <p>o haz clic para seleccionar</p>
+                            <input type="file" id="file-input" accept=".xml" multiple onchange="handleFileSelect(event)">
+                        </div>
+                        <div class="files-preview" id="files-preview"></div>
+                        
+                        <!-- Opción para guardar en carpeta data -->
+                        <div class="save-to-data-option" id="save-to-data-option" style="display: none; margin-top: 1rem;">
+                            <label class="checkbox-container" style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                                <input type="checkbox" id="save-to-data-checkbox" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <div>
+                                    <span style="color: var(--text-primary); font-weight: 500;">
+                                        <i class="fas fa-folder-plus" style="color: var(--success); margin-right: 0.5rem;"></i>
+                                        Guardar archivos en carpeta de datos
+                                    </span>
+                                    <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">
+                                        Los archivos se copiarán a la carpeta <code style="background: var(--bg-primary); padding: 0.1rem 0.3rem; border-radius: 3px;">data/</code> para uso permanente
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block" onclick="loadUploadedFiles()" style="margin-top: 1rem;" id="btn-upload-load" disabled>
+                            <i class="fas fa-check"></i> Cargar Archivos Seleccionados
+                        </button>
+                    </div>
+
+                    <!-- Mode 4: URL -->
+                    <div class="load-mode-content" id="mode-url">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-link" style="color: var(--primary-light);"></i> URL del archivo XML</label>
+                            <div class="url-input-group">
+                                <input type="text" class="form-input" id="xml-url" placeholder="https://ejemplo.com/documento.xml">
+                                <button class="btn btn-primary" onclick="loadFromURL()">
+                                    <i class="fas fa-download"></i> Descargar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="alert alert-info" style="margin-top: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                            <span>El archivo se descargará y su estructura se detectará automáticamente.</span>
+                        </div>
+                        <div id="url-preview"></div>
+                    </div>
+
+                    <!-- Load Status -->
+                    <div id="load-status" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- XSD Structure Card (shown when applicable) -->
+            <div class="card" id="xsd-structure-card" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-sitemap"></i>
+                    <h3>Estructura del Esquema</h3>
+                </div>
+                <div class="card-body">
+                    <div id="xsd-structure-content"></div>
+                </div>
+            </div>
+
+            <!-- Detected Structure Card -->
+            <div class="card" id="detected-structure-card" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Estructura Detectada</h3>
+                </div>
+                <div class="card-body">
+                    <div id="detected-structure-content"></div>
+                </div>
+            </div>
+
+            <!-- Indexing Section -->
+            <div class="card" id="indexing-card" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-database"></i>
+                    <h3>Indexación</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="ready-message">Documentos listos para indexar</span>
+                    </div>
+                    <button class="btn btn-success btn-lg btn-block" onclick="startIndexing()" id="btn-index">
+                        <i class="fas fa-rocket"></i> Iniciar Indexación
+                    </button>
+                    
+                    <!-- Progress -->
+                    <div id="indexing-progress" style="display: none; margin-top: 1.5rem;">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="indexing-log" id="indexing-log" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Summary -->
+            <div class="card" id="indexing-results" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Resumen de Indexación</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="stat-item" style="background: var(--bg-primary); border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                            <div class="number" style="color: var(--text-primary);" id="result-total">0</div>
+                            <div class="label">Total Archivos</div>
+                        </div>
+                        <div class="stat-item" style="background: rgba(16, 185, 129, 0.15); border-radius: var(--radius-sm); border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <div class="number" style="color: #34d399;" id="result-indexed">0</div>
+                            <div class="label">Indexados</div>
+                        </div>
+                        <div class="stat-item" style="background: rgba(239, 68, 68, 0.15); border-radius: var(--radius-sm); border: 1px solid rgba(239, 68, 68, 0.3);">
+                            <div class="number" style="color: #f87171;" id="result-invalid">0</div>
+                            <div class="label">Inválidos</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 0.75rem; color: var(--text-primary);">Unidades Estructurales Detectadas:</h4>
+                        <div id="structural-units"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Search -->
+        <div class="tab-content" id="tab-search">
+            <div class="grid grid-60-40">
+                <!-- Panel Principal de Búsqueda (60%) -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-search"></i>
+                            <h3>Buscar Documentos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="search-box">
+                                <div class="search-input-wrapper" style="position: relative;">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" class="search-input" id="search-query" 
+                                           placeholder="Ingresa tu consulta de búsqueda..." 
+                                           onkeyup="onSearchInput(event)"
+                                           autocomplete="off">
+                                    <!-- Suggestions dropdown -->
+                                    <div class="suggestions-dropdown" id="suggestions-dropdown" style="display: none;">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-lg" onclick="performSearch()">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
+                            </div>
+
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Tipo de búsqueda</label>
+                                    <select class="form-select" id="search-type">
+                                        <option value="simple">Búsqueda Simple</option>
+                                        <option value="field">Búsqueda por Campo</option>
+                                        <option value="multi">Búsqueda Multi-campo</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Campo específico</label>
+                                    <select class="form-select" id="search-field">
+                                        <option value="all_text">Todo el contenido</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Results -->
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-list-alt"></i>
+                            <h3>Resultados <span id="results-count" style="font-weight: normal; color: var(--secondary);"></span></h3>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            <div id="search-results">
+                                <div class="empty-state">
+                                    <i class="fas fa-search"></i>
+                                    <h4>Realiza una búsqueda</h4>
+                                    <p>Ingresa un término de búsqueda para encontrar documentos relevantes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de Palabras Relacionadas (40%) -->
+                <div>
+                    <div class="card related-words-panel">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Palabras Relacionadas</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="related-words-container">
+                                <div class="related-words-empty">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <p>Realiza una búsqueda para ver palabras y términos relacionados</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Métricas y Gráficas -->
+            <div class="card metrics-panel" id="metrics-panel" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Métricas de Búsqueda</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Resumen de métricas -->
+                    <div class="metrics-summary" id="metrics-summary">
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-total">0</div>
+                            <div class="metric-label">Resultados Totales</div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-value" id="metric-avg-score">0</div>
+                            <div class="metric-label">Score Promedio</div>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-value" id="metric-max-score">0</div>
+                            <div class="metric-label">Score Máximo</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="metric-fields">0</div>
+                            <div class="metric-label">Campos Analizados</div>
+                        </div>
+                    </div>
+
+                    <!-- Gráficas -->
+                    <div class="metrics-grid">
+                        <div class="chart-container">
+                            <h4><i class="fas fa-chart-pie"></i> Distribución por Relevancia</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-relevance"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4><i class="fas fa-chart-bar"></i> Top Campos con Coincidencias</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-fields"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4><i class="fas fa-chart-line"></i> Scores por Documento</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-scores"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Help -->
+        <div class="tab-content" id="tab-help">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-book"></i>
+                    <h3>Guía de Uso</h3>
+                </div>
+                <div class="card-body">
+                    <h4 style="margin-bottom: 1.5rem; color: var(--primary-light);">
+                        <i class="fas fa-upload"></i> Modos de Carga de Documentos
+                    </h4>
+                    <div class="grid grid-2" style="margin-bottom: 2rem;">
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--primary);">
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <i class="fas fa-file-code" style="color: var(--primary-light);"></i> Modo 1: XSD + Carpeta
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Selecciona un archivo XSD para validación estricta y una carpeta con tus XMLs del servidor.
+                            </p>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--secondary);">
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <i class="fas fa-magic" style="color: var(--secondary);"></i> Modo 2: Detección Automática
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                El sistema detecta automáticamente la estructura de los XMLs sin necesidad de XSD.
+                            </p>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--success);">
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <i class="fas fa-cloud-upload-alt" style="color: var(--success);"></i> Modo 3: Subir Archivos
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Arrastra y suelta archivos XML directamente desde tu computadora (drag & drop).
+                            </p>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius); border-left: 3px solid var(--warning);">
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <i class="fas fa-link" style="color: var(--warning);"></i> Modo 4: Desde URL
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Descarga archivos XML directamente desde una URL (archivo individual o ZIP).
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 1.5rem; color: var(--primary-light);">
+                        <i class="fas fa-tasks"></i> Proceso de Uso
+                    </h4>
+                    <div class="grid grid-2">
+                        <div>
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <span style="background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 50%; font-size: 0.8rem; margin-right: 0.5rem;">1</span>
+                                Cargar Documentos
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Elige uno de los 4 modos de carga según tu necesidad y carga tus documentos XML.
+                            </p>
+                        </div>
+                        <div>
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <span style="background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 50%; font-size: 0.8rem; margin-right: 0.5rem;">2</span>
+                                Indexar
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                El sistema extraerá las Unidades Estructurales (UE) y creará el índice de búsqueda.
+                            </p>
+                        </div>
+                        <div>
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <span style="background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 50%; font-size: 0.8rem; margin-right: 0.5rem;">3</span>
+                                Buscar
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Realiza búsquedas simples o por campos específicos en los documentos indexados.
+                            </p>
+                        </div>
+                        <div>
+                            <h5 style="margin-bottom: 0.5rem; color: var(--text-primary);">
+                                <span style="background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 50%; font-size: 0.8rem; margin-right: 0.5rem;">4</span>
+                                Explorar Resultados
+                            </h5>
+                            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                Los resultados se ordenan por relevancia. Haz clic para ver detalles completos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-users"></i>
+                    <h3>Equipo de Desarrollo</h3>
+                </div>
+                <div class="card-body">
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        <strong style="color: var(--text-primary);">Equipo 7 - Tarea Final de Recuperación de Información</strong>
+                    </p>
+                    <ul style="list-style: none; color: var(--text-secondary);">
+                        <li style="padding: 0.5rem 0;"><i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary-light);"></i> Joel Alexander Jiménez Jiménez</li>
+                        <li style="padding: 0.5rem 0;"><i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary-light);"></i> Rodolfo Gilberto Castillo Vega</li>
+                        <li style="padding: 0.5rem 0;"><i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary-light);"></i> José Ramón Gascón Enriquez</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Detail Modal -->
+    <div class="modal-overlay" id="document-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-alt"></i> Detalles del Documento</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="document-detail">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Variables
+        let suggestionTimeout = null;
+        let currentSuggestionIndex = -1;
+        let suggestions = [];
+        let uploadedFiles = [];
+        let currentLoadMode = 'xsd-folder';
+
+        // ==================== LOAD MODE FUNCTIONS ====================
+
+        // Select load mode
+        function selectLoadMode(mode) {
+            currentLoadMode = mode;
+            
+            // Update mode options UI
+            document.querySelectorAll('.load-mode-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.mode === mode);
+            });
+            
+            // Update mode content UI
+            document.querySelectorAll('.load-mode-content').forEach(content => {
+                content.classList.toggle('active', content.id === 'mode-' + mode);
+            });
+            
+            // Reset status
+            document.getElementById('load-status').innerHTML = '';
+            document.getElementById('indexing-card').style.display = 'none';
+            document.getElementById('detected-structure-card').style.display = 'none';
+            document.getElementById('xsd-structure-card').style.display = 'none';
+        }
+
+        // Load initial data
+        async function loadFiles() {
+            try {
+                const response = await fetch('/api/list-files');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const xsdSelect = document.getElementById('xsd-select');
+                    data.xsd_files.forEach(file => {
+                        const option = document.createElement('option');
+                        option.value = file;
+                        option.textContent = file;
+                        xsdSelect.appendChild(option);
+                    });
+                }
+            } catch (e) {
+                console.error('Error loading files:', e);
+            }
+        }
+
+        // Mode 1: Load with XSD
+        async function loadWithXSD() {
+            const xsdFile = document.getElementById('xsd-select').value;
+            if (!xsdFile) {
+                showStatus('error', 'Selecciona un archivo XSD');
+                return;
+            }
+            
+            showStatus('info', '<i class="fas fa-spinner fa-spin"></i> Cargando esquema XSD...');
+            
+            try {
+                // Set XSD
+                const xsdResponse = await fetch('/api/set-xsd', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: xsdFile })
+                });
+                const xsdData = await xsdResponse.json();
+                
+                if (!xsdData.success) {
+                    showStatus('error', xsdData.error);
+                    return;
+                }
+                
+                // Set XML directory
+                const xmlResponse = await fetch('/api/set-xml-directory', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: 'data' })
+                });
+                const xmlData = await xmlResponse.json();
+                
+                if (xmlData.success) {
+                    showStatus('success', `XSD cargado: <strong>${xsdFile}</strong> | ${xmlData.xml_count} archivos XML encontrados`);
+                    document.getElementById('btn-view-xsd').style.display = 'inline-flex';
+                    document.getElementById('indexing-card').style.display = 'block';
+                    document.getElementById('ready-message').textContent = `${xmlData.xml_count} documentos listos para indexar`;
+                } else {
+                    showStatus('error', xmlData.error);
+                }
+            } catch (e) {
+                showStatus('error', e.message);
+            }
+        }
+
+        // Mode 2: Auto detect
+        async function loadAutoDetect() {
+            showStatus('info', '<i class="fas fa-spinner fa-spin"></i> Analizando archivos XML...');
+            
+            try {
+                const response = await fetch('/api/detect-schema', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: 'data' })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showStatus('success', `Estructura detectada automáticamente de ${data.xml_count} archivos`);
+                    
+                    // Show detected structure
+                    showDetectedStructure(data);
+                    
+                    document.getElementById('indexing-card').style.display = 'block';
+                    document.getElementById('ready-message').textContent = `${data.xml_count} documentos listos para indexar (sin validación XSD)`;
+                } else {
+                    showStatus('error', data.error);
+                }
+            } catch (e) {
+                showStatus('error', e.message);
+            }
+        }
+
+        // Mode 3: Upload files
+        let uploadedFilesData = [];
+
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            addFilesToPreview(files);
+        }
+
+        function addFilesToPreview(files) {
+            const preview = document.getElementById('files-preview');
+            
+            for (const file of files) {
+                if (file.name.endsWith('.xml')) {
+                    uploadedFilesData.push(file);
+                    
+                    const div = document.createElement('div');
+                    div.className = 'file-preview-item';
+                    div.innerHTML = `
+                        <div class="file-info">
+                            <i class="fas fa-file-code"></i>
+                            <span>${file.name}</span>
+                        </div>
+                        <div class="file-size">${formatFileSize(file.size)}</div>
+                        <button class="remove-file" onclick="removeFile(${uploadedFilesData.length - 1})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    preview.appendChild(div);
+                }
+            }
+            
+            const hasFiles = uploadedFilesData.length > 0;
+            document.getElementById('btn-upload-load').disabled = !hasFiles;
+            document.getElementById('save-to-data-option').style.display = hasFiles ? 'block' : 'none';
+        }
+
+        function removeFile(index) {
+            uploadedFilesData.splice(index, 1);
+            refreshFilesPreview();
+        }
+
+        function refreshFilesPreview() {
+            const preview = document.getElementById('files-preview');
+            preview.innerHTML = '';
+            
+            uploadedFilesData.forEach((file, idx) => {
+                const div = document.createElement('div');
+                div.className = 'file-preview-item';
+                div.innerHTML = `
+                    <div class="file-info">
+                        <i class="fas fa-file-code"></i>
+                        <span>${file.name}</span>
+                    </div>
+                    <div class="file-size">${formatFileSize(file.size)}</div>
+                    <button class="remove-file" onclick="removeFile(${idx})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                preview.appendChild(div);
+            });
+            
+            const hasFiles = uploadedFilesData.length > 0;
+            document.getElementById('btn-upload-load').disabled = !hasFiles;
+            document.getElementById('save-to-data-option').style.display = hasFiles ? 'block' : 'none';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        async function loadUploadedFiles() {
+            if (uploadedFilesData.length === 0) {
+                showStatus('error', 'No hay archivos seleccionados');
+                return;
+            }
+            
+            const saveToData = document.getElementById('save-to-data-checkbox').checked;
+            showStatus('info', '<i class="fas fa-spinner fa-spin"></i> Subiendo archivos...');
+            
+            try {
+                const formData = new FormData();
+                uploadedFilesData.forEach(file => {
+                    formData.append('files', file);
+                });
+                formData.append('save_to_data', saveToData);
+                
+                const response = await fetch('/api/upload-files', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    let message = `${data.uploaded_count} archivos subidos correctamente`;
+                    if (data.saved_to_data) {
+                        message += ` <span style="color: var(--success);"><i class="fas fa-check-circle"></i> Guardados en carpeta data/</span>`;
+                    }
+                    showStatus('success', message);
+                    showDetectedStructure(data);
+                    document.getElementById('indexing-card').style.display = 'block';
+                    document.getElementById('ready-message').textContent = `${data.uploaded_count} documentos listos para indexar`;
+                } else {
+                    showStatus('error', data.error);
+                }
+            } catch (e) {
+                showStatus('error', e.message);
+            }
+        }
+
+        // Mode 4: Load from URL
+        async function loadFromURL() {
+            const url = document.getElementById('xml-url').value.trim();
+            if (!url) {
+                showStatus('error', 'Ingresa una URL válida');
+                return;
+            }
+            
+            showStatus('info', '<i class="fas fa-spinner fa-spin"></i> Descargando archivo...');
+            
+            try {
+                const response = await fetch('/api/load-from-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showStatus('success', `Archivo descargado: <strong>${data.filename}</strong>`);
+                    
+                    // Show URL preview
+                    document.getElementById('url-preview').innerHTML = `
+                        <div class="file-preview-item" style="margin-top: 1rem;">
+                            <div class="file-info">
+                                <i class="fas fa-file-code"></i>
+                                <span>${data.filename}</span>
+                            </div>
+                            <div class="file-size">${formatFileSize(data.size)}</div>
+                        </div>
+                    `;
+                    
+                    showDetectedStructure(data);
+                    document.getElementById('indexing-card').style.display = 'block';
+                    document.getElementById('ready-message').textContent = '1 documento listo para indexar';
+                } else {
+                    showStatus('error', data.error);
+                }
+            } catch (e) {
+                showStatus('error', e.message);
+            }
+        }
+
+        // Upload zone drag and drop
+        const uploadZone = document.getElementById('upload-zone');
+        if (uploadZone) {
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                addFilesToPreview(e.dataTransfer.files);
+            });
+        }
+
+        // ==================== HELPER FUNCTIONS ====================
+
+        function showStatus(type, message) {
+            const classes = {
+                'success': 'alert-success',
+                'error': 'alert-danger',
+                'info': 'alert-info',
+                'warning': 'alert-warning'
+            };
+            const icons = {
+                'success': 'fa-check-circle',
+                'error': 'fa-times-circle',
+                'info': 'fa-info-circle',
+                'warning': 'fa-exclamation-triangle'
+            };
+            
+            document.getElementById('load-status').innerHTML = `
+                <div class="alert ${classes[type]}">
+                    <i class="fas ${icons[type]}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+        }
+
+        function showDetectedStructure(data) {
+            const card = document.getElementById('detected-structure-card');
+            card.style.display = 'block';
+            
+            let html = '';
+            
+            if (data.detected_elements) {
+                html += `<h4 style="margin-bottom: 0.75rem; color: var(--text-primary);">Elementos detectados:</h4>`;
+                html += '<div class="detected-elements">';
+                
+                for (const [name, info] of Object.entries(data.detected_elements)) {
+                    const icon = info.has_text ? 'fas fa-font' : 'fas fa-sitemap';
+                    html += `<div class="detected-element">
+                        <span class="detected-element-name"><i class="${icon}" style="color: var(--primary-light); margin-right: 0.5rem;"></i>${name}</span>
+                        <span class="detected-element-count">${info.count}x</span>
+                    </div>`;
+                }
+                html += '</div>';
+            }
+            
+            if (data.structural_units) {
+                html += `<h4 style="margin: 1rem 0 0.75rem; color: var(--text-primary);">Unidades Estructurales (UE):</h4>`;
+                html += data.structural_units.map(u => 
+                    `<span class="badge badge-success" style="margin-right: 0.5rem; margin-bottom: 0.5rem;">${u}</span>`
+                ).join('');
+            }
+            
+            document.getElementById('detected-structure-content').innerHTML = html;
+            card.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== XSD STRUCTURE ====================
+
+        async function showXSDStructure() {
+            try {
+                const response = await fetch('/api/xsd-structure');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const card = document.getElementById('xsd-structure-card');
+                    card.style.display = 'block';
+                    
+                    let html = `<p style="margin-bottom: 1rem; color: var(--text-secondary);">
+                        <i class="fas fa-file-code"></i> ${data.xsd_file}
+                    </p>`;
+                    html += '<div class="xsd-tree">';
+                    
+                    data.elements.forEach(elem => {
+                        const cssClass = elem.tag === 'complexType' ? 'xsd-complex' : 
+                                        elem.tag === 'simpleType' ? 'xsd-simple' : '';
+                        const icon = elem.tag === 'element' ? 'fa-cube' : 
+                                    elem.tag === 'complexType' ? 'fa-cubes' :
+                                    elem.tag === 'simpleType' ? 'fa-font' :
+                                    elem.tag === 'attribute' ? 'fa-at' : 'fa-code';
+                        
+                        html += `<div class="xsd-element ${cssClass}">
+                            <i class="fas ${icon}" style="color: var(--primary-light); margin-right: 0.5rem;"></i>
+                            <span class="xsd-element-name">${elem.name}</span>
+                            ${elem.type ? `<span class="xsd-element-type">[${elem.type}]</span>` : ''}
+                            <div class="xsd-element-meta">
+                                <span style="text-transform: capitalize;">${elem.tag}</span>
+                                ${elem.minOccurs ? ` | min: ${elem.minOccurs}` : ''}
+                                ${elem.maxOccurs ? ` | max: ${elem.maxOccurs}` : ''}
+                            </div>
+                        </div>`;
+                    });
+                    
+                    html += '</div>';
+                    document.getElementById('xsd-structure-content').innerHTML = html;
+                    card.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        // ==================== INDEXING ====================
+
+        async function startIndexing() {
+            const btn = document.getElementById('btn-index');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Indexando...';
+            
+            document.getElementById('indexing-progress').style.display = 'block';
+            document.getElementById('indexing-results').style.display = 'none';
+            document.getElementById('indexing-log').innerHTML = '<div class="log-entry info">Iniciando indexación...</div>';
+            
+            try {
+                const response = await fetch('/api/index', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const results = data.results;
+                    
+                    document.getElementById('progress-fill').style.width = '100%';
+                    
+                    const log = document.getElementById('indexing-log');
+                    log.innerHTML = results.details.map(d => {
+                        const cls = d.status === 'indexed' ? 'success' : 'error';
+                        const icon = d.status === 'indexed' ? '✓' : '✗';
+                        return `<div class="log-entry ${cls}">${icon} ${d.file}: ${d.message}</div>`;
+                    }).join('');
+                    
+                    document.getElementById('indexing-results').style.display = 'block';
+                    document.getElementById('result-total').textContent = results.total;
+                    document.getElementById('result-indexed').textContent = results.indexed;
+                    document.getElementById('result-invalid').textContent = results.invalid;
+                    
+                    document.getElementById('structural-units').innerHTML = data.structural_units.map(u => 
+                        `<span class="badge badge-success" style="margin-right: 0.5rem; margin-bottom: 0.5rem;">${u}</span>`
+                    ).join('');
+                    
+                    document.getElementById('stat-docs').textContent = results.indexed;
+                    document.getElementById('stat-fields').textContent = data.structural_units.length;
+                    
+                    loadFields();
+                } else {
+                    document.getElementById('indexing-log').innerHTML = `<div class="log-entry error">Error: ${data.error}</div>`;
+                }
+            } catch (e) {
+                document.getElementById('indexing-log').innerHTML = `<div class="log-entry error">Error: ${e.message}</div>`;
+            }
+            
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-rocket"></i> Iniciar Indexación';
+        }
+
+        // ==================== SEARCH FUNCTIONS ====================
+
+        async function loadFields() {
+            try {
+                const response = await fetch('/api/fields');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const select = document.getElementById('search-field');
+                    select.innerHTML = '<option value="all_text">Todo el contenido</option>';
+                    data.fields.filter(f => f.startsWith('unit_')).forEach(f => {
+                        const option = document.createElement('option');
+                        option.value = f;
+                        option.textContent = f.replace('unit_', '').replace(/_/g, ' ');
+                        select.appendChild(option);
+                    });
+                }
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function onSearchInput(event) {
+            const query = event.target.value.trim();
+            
+            if (event.key === 'Enter') {
+                hideSuggestions();
+                performSearch();
+                return;
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                navigateSuggestions(1);
+                return;
+            }
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                navigateSuggestions(-1);
+                return;
+            }
+            
+            clearTimeout(suggestionTimeout);
+            if (query.length >= 2) {
+                suggestionTimeout = setTimeout(() => fetchSuggestions(query), 300);
+            } else {
+                hideSuggestions();
+            }
+        }
+
+        async function fetchSuggestions(query) {
+            try {
+                const response = await fetch('/api/suggestions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                const data = await response.json();
+                
+                if (data.success && data.suggestions.length > 0) {
+                    suggestions = data.suggestions;
+                    showSuggestions(query, suggestions);
+                } else {
+                    hideSuggestions();
+                }
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function showSuggestions(query, items) {
+            const dropdown = document.getElementById('suggestions-dropdown');
+            currentSuggestionIndex = -1;
+            
+            dropdown.innerHTML = items.map((item, idx) => {
+                const lowerItem = item.toLowerCase();
+                const lowerQuery = query.toLowerCase();
+                const startIdx = lowerItem.indexOf(lowerQuery);
+                
+                let displayText = item;
+                if (startIdx >= 0) {
+                    displayText = item.substring(0, startIdx) + 
+                        `<span class="suggestion-highlight">${item.substring(startIdx, startIdx + query.length)}</span>` +
+                        item.substring(startIdx + query.length);
+                }
+                
+                return `<div class="suggestion-item" data-index="${idx}" onclick="selectSuggestion('${item}')">
+                    <i class="fas fa-search"></i> ${displayText}
+                </div>`;
+            }).join('');
+            
+            dropdown.style.display = 'block';
+        }
+
+        function hideSuggestions() {
+            document.getElementById('suggestions-dropdown').style.display = 'none';
+            suggestions = [];
+            currentSuggestionIndex = -1;
+        }
+
+        function navigateSuggestions(direction) {
+            if (suggestions.length === 0) return;
+            
+            const items = document.querySelectorAll('.suggestion-item');
+            if (currentSuggestionIndex >= 0) {
+                items[currentSuggestionIndex].classList.remove('selected');
+            }
+            
+            currentSuggestionIndex += direction;
+            if (currentSuggestionIndex < 0) currentSuggestionIndex = suggestions.length - 1;
+            if (currentSuggestionIndex >= suggestions.length) currentSuggestionIndex = 0;
+            
+            items[currentSuggestionIndex].classList.add('selected');
+            items[currentSuggestionIndex].scrollIntoView({ block: 'nearest' });
+            document.getElementById('search-query').value = suggestions[currentSuggestionIndex];
+        }
+
+        function selectSuggestion(value) {
+            document.getElementById('search-query').value = value;
+            hideSuggestions();
+            performSearch();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-input-wrapper')) {
+                hideSuggestions();
+            }
+        });
+
+        // ==================== RELATED WORDS FUNCTIONS ====================
+        
+        function extractRelatedWords(results, originalQuery) {
+            const wordFreq = {};
+            const queryWords = originalQuery.toLowerCase().split(/\s+/);
+            const stopWords = new Set(['el', 'la', 'los', 'las', 'de', 'del', 'en', 'un', 'una', 'y', 'a', 'que', 'es', 'por', 'para', 'con', 'se', 'su', 'al', 'lo', 'como', 'más', 'pero', 'sus', 'le', 'ya', 'o', 'este', 'sí', 'porque', 'esta', 'entre', 'cuando', 'muy', 'sin', 'sobre', 'también', 'me', 'hasta', 'hay', 'donde', 'quien', 'desde', 'todo', 'nos', 'durante', 'todos', 'uno', 'les', 'ni', 'contra', 'otros', 'ese', 'eso', 'ante', 'ellos', 'e', 'esto', 'mí', 'antes', 'algunos', 'qué', 'unos', 'yo', 'otro', 'otras', 'otra', 'él', 'tanto', 'esa', 'estos', 'mucho', 'quienes', 'nada', 'muchos', 'cual', 'poco', 'ella', 'estar', 'estas', 'algunas', 'algo', 'nosotros', 'the', 'of', 'and', 'to', 'in', 'is', 'it', 'for', 'on', 'with', 'as', 'at', 'by', 'an', 'be', 'this', 'that', 'are', 'from', 'or', 'was', 'have', 'has']);
+            
+            results.forEach(result => {
+                // Extraer palabras de los highlights y campos del documento
+                const textToAnalyze = [];
+                
+                if (result.highlights) {
+                    Object.values(result.highlights).forEach(h => {
+                        if (typeof h === 'string') textToAnalyze.push(h);
+                    });
+                }
+                
+                // Agregar campos del resultado
+                Object.entries(result).forEach(([key, value]) => {
+                    if (typeof value === 'string' && !['file_id', 'filename', 'last_modified'].includes(key)) {
+                        textToAnalyze.push(value);
+                    }
+                });
+                
+                // Extraer palabras
+                textToAnalyze.join(' ')
+                    .replace(/<[^>]+>/g, ' ') // Quitar HTML
+                    .toLowerCase()
+                    .split(/[^a-záéíóúñü]+/)
+                    .filter(word => word.length > 3 && !stopWords.has(word) && !queryWords.includes(word))
+                    .forEach(word => {
+                        wordFreq[word] = (wordFreq[word] || 0) + 1;
+                    });
+            });
+            
+            // Ordenar por frecuencia y tomar las top 20
+            return Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 20)
+                .map(([word]) => word);
+        }
+
+        function displayRelatedWords(words, query) {
+            const container = document.getElementById('related-words-container');
+            
+            if (words.length === 0) {
+                container.innerHTML = `
+                    <div class="related-words-empty">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>No se encontraron palabras relacionadas para esta búsqueda</p>
+                    </div>`;
+                return;
+            }
+            
+            container.innerHTML = `
+                <p style="color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Haz clic en una palabra para agregarla a tu búsqueda
+                </p>
+                <div class="related-words-list">
+                    ${words.map(word => `
+                        <span class="related-word-tag" onclick="addWordToSearch('${word}')">${word}</span>
+                    `).join('')}
+                </div>
+                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <p style="color: var(--text-secondary); font-size: 0.8rem;">
+                        <i class="fas fa-search"></i> Búsqueda actual: <strong style="color: var(--primary-light);">${query}</strong>
+                    </p>
+                </div>`;
+        }
+
+        function addWordToSearch(word) {
+            const searchInput = document.getElementById('search-query');
+            const currentQuery = searchInput.value.trim();
+            searchInput.value = currentQuery + ' ' + word;
+            performSearch();
+        }
+
+        // ==================== SEARCH METRICS & CHARTS ====================
+        
+        let chartRelevance = null;
+        let chartFields = null;
+        let chartScores = null;
+
+        function updateSearchMetrics(results, query) {
+            const metricsPanel = document.getElementById('metrics-panel');
+            
+            if (results.length === 0) {
+                metricsPanel.style.display = 'none';
+                return;
+            }
+            
+            metricsPanel.style.display = 'block';
+            
+            // Calcular métricas
+            const scores = results.map(r => parseFloat(r.score) || 0);
+            const totalResults = results.length;
+            const avgScore = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+            const maxScore = Math.max(...scores).toFixed(2);
+            
+            // Contar campos únicos analizados
+            const fieldsSet = new Set();
+            results.forEach(r => {
+                Object.keys(r).forEach(key => {
+                    if (!['file_id', 'filename', 'last_modified', 'score', 'highlights'].includes(key)) {
+                        fieldsSet.add(key);
+                    }
+                });
+            });
+            
+            // Actualizar cards de métricas
+            document.getElementById('metric-total').textContent = totalResults;
+            document.getElementById('metric-avg-score').textContent = avgScore;
+            document.getElementById('metric-max-score').textContent = maxScore;
+            document.getElementById('metric-fields').textContent = fieldsSet.size;
+            
+            // Crear gráficas
+            createRelevanceChart(scores);
+            createFieldsChart(results);
+            createScoresChart(results);
+        }
+
+        function createRelevanceChart(scores) {
+            const ctx = document.getElementById('chart-relevance').getContext('2d');
+            
+            // Destruir gráfica anterior si existe
+            if (chartRelevance) chartRelevance.destroy();
+            
+            // Categorizar scores
+            const categories = {
+                'Alta (>7)': scores.filter(s => s > 7).length,
+                'Media (4-7)': scores.filter(s => s >= 4 && s <= 7).length,
+                'Baja (<4)': scores.filter(s => s < 4).length
+            };
+            
+            chartRelevance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(categories),
+                    datasets: [{
+                        data: Object.values(categories),
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderColor: '#1e293b',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#94a3b8',
+                                padding: 15,
+                                font: { size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createFieldsChart(results) {
+            const ctx = document.getElementById('chart-fields').getContext('2d');
+            
+            if (chartFields) chartFields.destroy();
+            
+            // Contar coincidencias por campo
+            const fieldCounts = {};
+            results.forEach(r => {
+                if (r.highlights) {
+                    Object.keys(r.highlights).forEach(field => {
+                        const cleanField = field.replace('unit_', '').replace(/_/g, ' ');
+                        fieldCounts[cleanField] = (fieldCounts[cleanField] || 0) + 1;
+                    });
+                }
+            });
+            
+            // Si no hay highlights, contar campos con contenido
+            if (Object.keys(fieldCounts).length === 0) {
+                results.forEach(r => {
+                    Object.entries(r).forEach(([key, value]) => {
+                        if (!['file_id', 'filename', 'last_modified', 'score', 'highlights'].includes(key) && value) {
+                            const cleanField = key.replace('unit_', '').replace(/_/g, ' ');
+                            fieldCounts[cleanField] = (fieldCounts[cleanField] || 0) + 1;
+                        }
+                    });
+                });
+            }
+            
+            const sortedFields = Object.entries(fieldCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6);
+            
+            chartFields = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedFields.map(f => f[0]),
+                    datasets: [{
+                        label: 'Coincidencias',
+                        data: sortedFields.map(f => f[1]),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        y: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createScoresChart(results) {
+            const ctx = document.getElementById('chart-scores').getContext('2d');
+            
+            if (chartScores) chartScores.destroy();
+            
+            const labels = results.slice(0, 10).map(r => {
+                const name = r.filename || 'Doc';
+                return name.length > 12 ? name.substring(0, 12) + '...' : name;
+            });
+            const scores = results.slice(0, 10).map(r => parseFloat(r.score) || 0);
+            
+            chartScores = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Score',
+                        data: scores,
+                        borderColor: '#60a5fa',
+                        backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#fff',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { 
+                                color: '#94a3b8',
+                                maxRotation: 45,
+                                font: { size: 10 }
+                            },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('search-query').value.trim();
+            if (!query) {
+                alert('Ingresa un término de búsqueda');
+                return;
+            }
+            
+            hideSuggestions();
+            const searchType = document.getElementById('search-type').value;
+            const field = document.getElementById('search-field').value;
+            
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query, type: searchType, field })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('results-count').textContent = `(${data.count} resultados)`;
+                    
+                    // Extraer y mostrar palabras relacionadas
+                    const relatedWords = extractRelatedWords(data.results, query);
+                    displayRelatedWords(relatedWords, query);
+                    
+                    // Actualizar métricas y gráficas
+                    updateSearchMetrics(data.results, query);
+                    
+                    if (data.results.length === 0) {
+                        document.getElementById('search-results').innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-search"></i>
+                                <h4>Sin resultados</h4>
+                                <p>No se encontraron documentos para "${query}"</p>
+                            </div>`;
+                    } else {
+                        document.getElementById('search-results').innerHTML = `
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Archivo</th>
+                                        <th>Relevancia</th>
+                                        <th>Modificado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.results.map(r => `
+                                        <tr onclick="showDocument('${r.file_id}')">
+                                            <td><i class="fas fa-file-alt" style="color: var(--primary); margin-right: 0.5rem;"></i>${r.filename}</td>
+                                            <td><span class="score-badge">${r.score}</span></td>
+                                            <td>${r.last_modified}</td>
+                                            <td><button class="btn btn-secondary" onclick="event.stopPropagation(); showDocument('${r.file_id}')"><i class="fas fa-eye"></i></button></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>`;
+                    }
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        async function showDocument(fileId) {
+            try {
+                const response = await fetch(`/api/document/${fileId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const doc = data.document;
+                    let html = '';
+                    
+                    for (const [key, value] of Object.entries(doc)) {
+                        if (key.startsWith('_')) continue;
+                        const label = key.replace('unit_', '').replace(/_/g, ' ').toUpperCase();
+                        const displayValue = typeof value === 'string' ? value : JSON.stringify(value);
+                        html += `
+                            <div class="detail-row">
+                                <div class="detail-label">${label}</div>
+                                <div class="detail-value">${displayValue || '-'}</div>
+                            </div>`;
+                    }
+                    
+                    document.getElementById('document-detail').innerHTML = `<div class="document-detail">${html}</div>`;
+                    document.getElementById('document-modal').classList.add('active');
+                }
+            } catch (e) {
+                console.error('Error:', e);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('document-modal').classList.remove('active');
+        }
+
+        document.getElementById('document-modal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        loadFiles();
+        loadFields();
+        
+        fetch('/api/statistics').then(r => r.json()).then(data => {
+            if (data.success && data.stats) {
+                document.getElementById('stat-docs').textContent = data.stats.total_documents || 0;
+                document.getElementById('stat-fields').textContent = data.stats.schema_fields || 0;
+            }
+        });
+    </script>
+</body>
+</html>
