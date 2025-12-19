@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="doc003" version="1.0">
+  <titulo>Procesamiento de Lenguaje Natural</titulo>
+  <autor>Carlos Martínez González</autor>
+  <fecha>2024-03-10</fecha>
+  <resumen>Análisis profundo del procesamiento de lenguaje natural, desde tokenización hasta análisis semántico avanzado.</resumen>
+  <cuerpo>El procesamiento de lenguaje natural es una rama de la inteligencia artificial que se enfoca en la interacción entre computadoras y lenguaje humano. Incluye tareas como análisis léxico, análisis sintáctico, extracción de información y análisis de sentimientos. Las bibliotecas populares como NLTK, spaCy y transformers facilitan la implementación de sistemas NLP. Los modelos de lenguaje basados en redes neuronales profundas han revolucionado el campo, permitiendo tareas complejas como traducción automática y respuesta a preguntas.</cuerpo>
+  <conclusiones>El procesamiento de lenguaje natural continúa siendo un área activa de investigación con aplicaciones cada vez más sofisticadas y precisas.</conclusiones>
+  <referencias>Jurafsky, D., &amp; Martin, J. H. (2024). Speech and Language Processing.</referencias>
+  <palabras_clave>NLP, lenguaje natural, IA, semántica, análisis</palabras_clave>
+</documento>

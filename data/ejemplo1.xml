@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="doc001" version="1.0">
+  <titulo>Introducción a Python</titulo>
+  <autor>Juan García López</autor>
+  <fecha>2024-01-15</fecha>
+  <resumen>Este documento presenta una introducción completa al lenguaje de programación Python, desde conceptos básicos hasta características avanzadas.</resumen>
+  <cuerpo>Python es un lenguaje de programación de alto nivel, interpretado y dinámico. Fue creado por Guido van Rossum y lanzado en 1991. Se destaca por su sintaxis clara y legible, lo que facilita el aprendizaje y desarrollo de software. Python soporta múltiples paradigmas de programación incluyendo programación orientada a objetos, programación funcional e imperativa. Es ampliamente utilizado en desarrollo web, ciencia de datos, automatización, inteligencia artificial y muchos otros campos.</cuerpo>
+  <conclusiones>Python es un lenguaje versátil y poderoso que continúa ganando popularidad en la comunidad de desarrolladores. Su sintaxis clara y su vasta colección de bibliotecas lo hacen ideal para proyectos de cualquier escala.</conclusiones>
+  <referencias>Van Rossum, G. (1991). Python Reference Manual. Python Software Foundation.</referencias>
+  <palabras_clave>Python, programación, lenguaje, interpretado, dinámico</palabras_clave>
+</documento>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="doc005" version="1.0">
+  <titulo>Seguridad en Sistemas de Información</titulo>
+  <autor>Roberto Díaz Torres</autor>
+  <fecha>2024-05-12</fecha>
+  <resumen>Análisis completo de estrategias de seguridad, criptografía y protección de datos en sistemas modernos.</resumen>
+  <cuerpo>La seguridad de los sistemas de información es crítica en la era digital. Incluye aspectos como autenticación, autorización, cifrado, auditoría y respuesta a incidentes. Se utilizan algoritmos criptográficos como RSA y AES para proteger la confidencialidad. Los certificados digitales y las autoridades certificadoras garantizan la autenticidad. Las mejores prácticas incluyen principio de privilegio mínimo, defensa en profundidad y análisis de riesgos continuo.</cuerpo>
+  <conclusiones>La seguridad debe ser considerada en todas las capas del sistema, desde infraestructura hasta aplicaciones y comportamiento del usuario.</conclusiones>
+  <referencias>Stallings, W. (2022). Cryptography and Network Security.</referencias>
+  <palabras_clave>seguridad, criptografía, protección, autenticación, auditoría</palabras_clave>
+</documento>

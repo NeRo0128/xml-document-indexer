@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="doc004" version="1.0">
+  <titulo>Bases de Datos Distribuidas</titulo>
+  <autor>Laura Sánchez Flores</autor>
+  <fecha>2024-04-05</fecha>
+  <resumen>Estudio sobre arquitecturas y algoritmos de bases de datos distribuidas, replicación y consistencia.</resumen>
+  <cuerpo>Las bases de datos distribuidas permiten almacenar información en múltiples servidores, proporcionando escalabilidad y confiabilidad. Los desafíos principales incluyen garantizar consistencia, manejar latencia y coordinar transacciones entre nodos. Se utilizan algoritmos como Paxos y Raft para lograr consenso distribuido. Sistemas como PostgreSQL, MongoDB y Cassandra implementan diferentes estrategias de distribución y replicación de datos.</cuerpo>
+  <conclusiones>Las bases de datos distribuidas son fundamentales para sistemas de gran escala que requieren alta disponibilidad y rendimiento.</conclusiones>
+  <referencias>Coulouris, G., Dollimore, J., Kindberg, T., &amp; Blair, G. (2011). Distributed Systems.</referencias>
+  <palabras_clave>bases datos, distribuidas, replicación, consenso, escalabilidad</palabras_clave>
+</documento>

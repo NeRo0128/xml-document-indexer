@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento id="doc002" version="1.0">
+  <titulo>Recuperación de Información</titulo>
+  <autor>María Rodríguez Pérez</autor>
+  <fecha>2024-02-20</fecha>
+  <resumen>Estudio exhaustivo sobre técnicas y metodologías de recuperación de información, incluyendo indexación, búsqueda y evaluación de relevancia.</resumen>
+  <cuerpo>La recuperación de información es un campo fundamental en la informática que se ocupa de obtener información relevante de grandes colecciones de datos. Los sistemas de recuperación de información modernos utilizan técnicas como la indexación invertida, análisis de texto y algoritmos de ranking. Se emplean herramientas como Elasticsearch, Solr y Whoosh para implementar motores de búsqueda eficientes. La evaluación de estos sistemas se realiza mediante métricas como precisión, recall y F-score.</cuerpo>
+  <conclusiones>Los sistemas modernos de recuperación de información son esenciales para navegar la información digital. Continúan evolucionando con técnicas de aprendizaje automático e inteligencia artificial.</conclusiones>
+  <referencias>Baeza-Yates, R., &amp; Ribeiro-Neto, B. (2011). Modern Information Retrieval.</referencias>
+  <palabras_clave>recuperación, información, indexación, búsqueda, relevancia</palabras_clave>
+</documento>

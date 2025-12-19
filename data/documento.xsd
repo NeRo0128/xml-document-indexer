@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="documento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="titulo" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="autor" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="fecha" type="xs:date" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="resumen" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="cuerpo" type="xs:string" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="conclusiones" type="xs:string" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="referencias" type="xs:string" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="palabras_clave" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
+      <xs:attribute name="version" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
